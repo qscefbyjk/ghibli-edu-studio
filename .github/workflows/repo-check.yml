@@ -1,0 +1,43 @@
+name: Studio Repo Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate CSVs and scan public episode packs for forbidden trademarks
+        run: |
+          python - <<'PY'
+          import csv, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          for csv_path in sorted((root / "tracking").glob("*.csv")):
+              with csv_path.open("r", encoding="utf-8") as f:
+                  rows = list(csv.reader(f))
+              if len(rows) < 2:
+                  errors.append(f"CSV has no data rows: {csv_path}")
+
+          forbidden = re.compile(r"\b(studio\s+ghibli|ghibli|miyazaki|totoro|chihiro|no[- ]face|spirited\s+away)\b", re.IGNORECASE)
+          for md_path in sorted((root / "episodes").rglob("*.md")):
+              text = md_path.read_text(encoding="utf-8")
+              match = forbidden.search(text)
+              if match:
+                  errors.append(f"Forbidden trademark term '{match.group(0)}' found in {md_path}")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+          print("All studio checks passed cleanly.")
+          PY

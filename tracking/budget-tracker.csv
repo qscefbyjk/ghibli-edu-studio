@@ -1,0 +1,6 @@
+month,plan_mode,category,item,cost_usd,cost_vnd,status,notes
+2027-01,FullMotion-100,AI-Ambient-Video,Google AI Pro (Gemini + 1000 Flow credits + 50/day + 5TB Drive),19.99,509745,planned,Veo 3.1 Lite 10 credits/clip 8s cho ~60% cảnh động nền + $10 API credit
+2027-01,FullMotion-100,AI-Hero-Video,Kling AI Pro (3000 credits - Image 4.0 + Kling 4.0 Elements),32.56,830280,planned,Khóa nhân vật Elements + render ~40% cảnh diễn xuất 720p rồi upscale 1080p
+2027-01,FullMotion-100,AI-Music,Suno Pro (20 commercial songs/month),10.00,255000,planned,Nhạc nền bản quyền thương mại
+2027-01,FullMotion-100,Voice-Actor,Diễn viên lồng tiếng thật VN (2 tập động ~2:50/tập ≈ 5.7 phút),35.00,892500,planned,Thu gói tháng (~150k-200kđ/phút) - 0% ảnh tĩnh
+2027-01,FullMotion-100,Post-Production,FFmpeg assemble_episode.py + DaVinci Free + GitHub + Sheets + Canva Free,0.00,0,planned,Auto-edit 80/20: upscale + ducking + -14 LUFS + VI/EN + Shorts 9:16

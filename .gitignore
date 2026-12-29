@@ -1,0 +1,37 @@
+# Heavy media assets live on Google Drive (5TB included in Google AI Pro)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.psd
+*.ai
+*.drp
+*.zip
+*.tar.gz
+
+# Keep small reference placeholders if explicitly needed
+!assets/samples/.gitkeep
+
+# Secrets & environment variables
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+token.json
+
+# Python / OS / Editor junk
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tmp/
+renders/
+exports/
